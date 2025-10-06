@@ -1,7 +1,7 @@
 pipeline {
     agent any
-    environment {
-        APP_NAME = 'myjavaapp'
+    tools {
+        maven 'Maven3' // This must match the name you gave in Jenkins
     }
     stages {
         stage('Checkout') {
@@ -9,7 +9,7 @@ pipeline {
                 git branch: 'main', url: 'https://github.com/ArpitaKadtane/myjavaapp.git'
             }
         }
-        stage('Build') {
+        stage('Build (Maven)') {
             steps {
                 bat 'mvn -B clean package'
             }
